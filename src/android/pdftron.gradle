@@ -1,0 +1,24 @@
+repositories {
+    google()
+    mavenCentral()
+    maven {
+        url "https://plugins.gradle.org/m2/"
+    }
+    maven {
+        url "https://pdftron-maven.s3.amazonaws.com/release"
+    }
+}
+
+android {
+    defaultConfig {
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+        manifestPlaceholders = [pdftronLicenseKey:""]
+    }
+}
+dependencies {
+    implementation "com.pdftron:pdftron:11.9.0"
+    implementation "com.pdftron:tools:11.9.0"
+
+    implementation 'com.android.support:multidex:1.0.3'
+}
